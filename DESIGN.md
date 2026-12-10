@@ -1,0 +1,81 @@
+# DESIGN.md · sitio web de +creativos
+
+Fuente única de verdad del diseño. Si el CSS se aparta de este archivo, manda este archivo.
+Base: libro de marca v1 (2026), en `Diseño marca MÁS CREATIVOS/03 Libro de marca`.
+
+## 1. Descubrimiento
+
+- **Qué es:** sitio de marca y portafolio de una agencia (5 páginas estáticas: inicio, servicios, portafolio, nosotros, contacto).
+- **Para quién:** pymes e instituciones de Costa Rica que necesitan publicidad, software o las dos cosas.
+- **Acción principal:** escribir por WhatsApp (o por el formulario, que abre WhatsApp o correo).
+- **Posicionamiento:** técnico + creativo, cercano, costarricense. Ni corporativo frío ni «startup» genérica.
+- **Adjetivos (del libro de marca):** cercana · ingeniosa · confiable · técnica sin ser fría.
+- **Esencia en 3 palabras:** idea, código, paralelo.
+
+## 2. Dirección estética
+
+**«Dos carriles».** La marca dice «publicidad + software, en paralelo» y «el trabajo es 50/50». El sitio lo dibuja literalmente: la pantalla se parte en dos carriles, el de **publicidad** (claro, hueso) y el de **software** (oscuro, tinta), separados por una **costura** vertical. Lo editorial vive en la tipografía grande y en las filas con regla, no en tarjetas iguales.
+
+Candidatos considerados: (a) editorial claro con tarjetas, el diseño anterior (demasiado parecido a cualquier plantilla); (b) «terminal» todo oscuro (pierde la mitad publicitaria); (c) **dos carriles** (sale del propio concepto de la marca). Se eligió (c).
+
+### Firma (signature move)
+
+**La costura +.** En la portada, el titular cruza la costura: «Publicidad» en el carril claro, «software,» en el oscuro y «en paralelo.» montado encima, mitad tinta y mitad hueso. El «+» lima vive sobre la costura y la acompaña (pegado, `sticky`) mientras se recorren los carriles; gira con el desplazamiento.
+
+## 3. Tipografía
+
+- **Space Grotesk** (títulos y texto) y **JetBrains Mono** (etiquetas, datos, código). Son las letras **obligatorias del libro de marca**. La pauta anti-IA desaconseja Space Grotesk «por reflejo»; aquí no es reflejo, es la marca, y el carácter lo dan el contraste con la mono, la escala y la composición.
+- Escala modular **1,333 (cuarta justa)**, base 18 px: 18 · 24 · 32 · 42 · 57 · 76; portada hasta 128 px con `clamp()`.
+- Interletrado de titulares −0,02 a −0,03 em (no más).
+- Texto corrido: 18 px, interlineado 1,6, medida máxima 62 ch.
+
+## 4. Color (OKLCH)
+
+Paleta oficial convertida a OKLCH. 60-30-10: hueso/tinta como dominantes (los dos carriles), azul código como acento de interacción, **lima solo como chispa** (el +, botón principal, cursor).
+
+| Rol | Claro | Oscuro |
+|---|---|---|
+| `--bg` (carril publicidad) | hueso `oklch(97.3% .006 264)` | `oklch(21% .03 264)` |
+| `--surface` | blanco `oklch(100% 0 0)` | `oklch(25% .035 264)` |
+| `--fg` | tinta `oklch(23% .074 264)` | `oklch(94% .01 264)` |
+| `--muted` | `oklch(48% .045 262)` | `oklch(74% .03 262)` |
+| `--border` | `oklch(89% .012 264)` | `oklch(33% .03 264)` |
+| `--carril-sw` (software) | tinta `oklch(23% .074 264)` | `oklch(15.5% .045 265)` |
+| `--accent` (azul código) | `oklch(52% .2 260)` como texto · `oklch(64.8% .189 258.5)` en superficies | `oklch(72% .14 258)` |
+| `--lima` | `oklch(84.8% .196 122)` (siempre con texto tinta encima) | `oklch(84% .17 122)` |
+| `--mas-claro` (+ sobre claro) | `oklch(58% .15 124)` | — |
+| `--error` | `oklch(52% .19 28)` | `oklch(72% .15 28)` |
+| `--ok` | `oklch(55% .14 150)` | `oklch(78% .13 150)` |
+
+- El azul de marca (#3D8BFF) no llega a 4,5:1 sobre hueso, así que para **texto** en claro se usa un hermano más oscuro (L 52 %).
+- Nunca gris sobre tinta: sobre tinta, el texto secundario es tinta muy clara del mismo tono (`--sw-muted`).
+
+## 5. Tokens
+
+- Espaciado: base 8 px. Escala `--e-1..--e-9` = 4, 8, 12, 16, 24, 32, 48, 72, 120 px. Apretado dentro de un grupo, generoso entre secciones (`--sec` = clamp 80–150 px).
+- Radios: **dos valores**: `--r-grande` 28 px (paneles grandes: video, código, bloques; el libro pide 24–32 px) y `--r-chico` 10 px (campos, etiquetas). Botones y etiquetas en píldora.
+- Sombra: **una sola** forma, elevación suave solo en el panel de código y en el botón flotante. Nada de borde fino + sombra en el mismo elemento.
+- Movimiento: `--dur-1` 140 ms, `--dur-2` 220 ms, `--dur-3` 480 ms; `--ease-out: cubic-bezier(.23,1,.32,1)`.
+
+## 6. Capa de oficio
+
+- **Maquetación:** carriles 50/50 a sangre en portada y servicios; casos asimétricos (7/5 columnas, el segundo desplazado hacia abajo); listas editoriales con regla en vez de rejillas de tarjetas; pasos del proceso en una banda con chevrones `>>>>` del libro de marca.
+- **Componentes:** botón principal lima (uno por vista), secundario con borde, terciario como enlace. Estados: hover, active (escala .97), focus visible (anillo azul de 3 px), deshabilitado. Formulario con etiquetas visibles y error en línea que conserva lo escrito.
+- **Movimiento (GSAP + ScrollTrigger):** solo donde comunica algo: (1) el titular entra desde su carril; (2) el + gira sobre la costura al recorrer los carriles; (3) los videos del portafolio se descubren con una máscara de abajo hacia arriba; (4) los chevrones del proceso se encienden en orden. Solo `transform`, `opacity` y `clip-path`. Con `prefers-reduced-motion: reduce` no hay movimiento. Si GSAP no carga, todo se ve igual, sin animar (el contenido nunca queda oculto).
+- **Íconos:** pocos y propios (chat, teléfono, correo) en una rejilla de 24 px, rellenos, con las esquinas de la marca. El + y el > hacen de viñetas.
+- **Imágenes:** solo material real de la agencia: fotogramas y videos de sus trabajos y la animación del logo. Sin fotos de stock.
+- **Modo oscuro:** diseñado, no invertido. Fondo casi negro con tinte tinta, elevación por claridad, acentos aclarados y menos saturados. Sigue al sistema y tiene un botón «tema» (auto → claro → oscuro) que se recuerda.
+- **Accesibilidad:** WCAG 2.2 AA; foco visible; objetivos ≥ 44 px; «saltar al contenido»; el color nunca es la única señal; textos alternativos en las imágenes.
+
+## 7. Auditoría anti-IA
+
+Ver el final del archivo («Registro»).
+
+## Registro
+
+- **v2.2 · 9 dic 2026:** a pedido de la persona, los clientes pasan como cinta de logos de derecha a izquierda, sin detalle (logos en un solo color con máscara, siguen el tema; pausa al pasar el cursor o enfocar; con «reducir movimiento» quedan quietos). La pauta desaconseja cintas que se desplazan solas: se hizo porque lo pidió la persona. Logo de +creativos animado en cabecera y pie, con la misma coreografía que LicitaMás (`img/creativos-logo-animado*.svg`, SMIL); con «reducir movimiento» se muestra el fijo.
+- **v2.1 · 9 dic 2026:** sección «Clientes» en inicio (Más que Pollo, SEBANA, Dorking Soluciones, Alai Boutique) como lista tipográfica con regla, cada cliente con su carril (publicidad, software o los dos), sin muro de logos.
+- **v2 · 9 dic 2026:** rediseño con la pauta deslop. Firma «la costura +», tokens OKLCH, modo oscuro, GSAP con medida. Se quitaron: rejillas de tarjetas iguales, el zoom de las imágenes al pasar el cursor, la aparición idéntica en todas las secciones, el cursor parpadeante en títulos que no se escriben, los números de sección que no eran secuencia y el patrón de + con brillo radial.
+  - Puntaje: 9/10.
+  - Pendiente consciente: Space Grotesk como única letra de texto (lo manda la marca).
+- **v1 · 9 dic 2026:** primera versión.
