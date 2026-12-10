@@ -73,6 +73,7 @@ Ver el final del archivo («Registro»).
 
 ## Registro
 
+- **v2.4 · 9 dic 2026:** portafolio: Más que Pollo (pedidos + panel), Alai Boutique y Mariam Enfermera, con capturas reales de cada sitio. Cliente nuevo en la cinta: LicitaMás.
 - **v2.3 · 9 dic 2026:** portafolio: «Reservas del Centro de Recreo SEBANA» (captura del sitio y arte de Hazel encimado, recurso editorial). Clientes: se suma Mariam Enfermera a la cinta.
 - **v2.2 · 9 dic 2026:** a pedido de la persona, los clientes pasan como cinta de logos de derecha a izquierda, sin detalle (logos en un solo color con máscara, siguen el tema; pausa al pasar el cursor o enfocar; con «reducir movimiento» quedan quietos). La pauta desaconseja cintas que se desplazan solas: se hizo porque lo pidió la persona. Logo de +creativos animado en cabecera y pie, con la misma coreografía que LicitaMás (`img/creativos-logo-animado*.svg`, SMIL); con «reducir movimiento» se muestra el fijo.
 - **v2.1 · 9 dic 2026:** sección «Clientes» en inicio (Más que Pollo, SEBANA, Dorking Soluciones, Alai Boutique) como lista tipográfica con regla, cada cliente con su carril (publicidad, software o los dos), sin muro de logos.

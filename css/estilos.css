@@ -544,3 +544,6 @@ fieldset.campo { border: 0; margin: 0 0 var(--e-5); padding: 0; }
 .figura-mini img { width: 100%; height: auto; }
 .logo-licitamas span { height: 44px; }
 @media (max-width: 600px) { .logo-licitamas span { height: 32px; } }
+.proyecto.inv .medios { grid-column: 5 / 13; grid-row: 1; }
+.proyecto.inv .medios .figura-mini { margin-left: 0; }
+@media (max-width: 900px) { .proyecto.inv .medios { grid-column: 1 / -1; grid-row: auto; } }
