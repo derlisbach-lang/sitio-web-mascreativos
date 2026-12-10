@@ -534,3 +534,11 @@ fieldset.campo { border: 0; margin: 0 0 var(--e-5); padding: 0; }
 @media (max-width: 600px) { .logo-cli span { height: 46px; } .logo-sebana span { height: 26px; } .logo-dorking span { height: 42px; } .logo-alai span { height: 52px; } }
 
 .logo picture { display: block; }
+.logo-mariam span { height: 62px; }
+@media (max-width: 600px) { .logo-mariam span { height: 46px; } }
+.proyecto .video img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.proyecto .medios { grid-column: 1 / 9; display: grid; }
+.proyecto .medios .video { grid-column: auto; }
+.figura-mini { margin: -18% 0 0 auto; width: 46%; border-radius: var(--r-grande); overflow: hidden; border: 6px solid var(--bg); position: relative; }
+@media (max-width: 900px) { .proyecto .medios { grid-column: 1 / -1; } .figura-mini { width: 62%; margin-top: -14%; } }
+.figura-mini img { width: 100%; height: auto; }
