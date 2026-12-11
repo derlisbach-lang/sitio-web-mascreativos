@@ -616,3 +616,17 @@ fieldset.campo { border: 0; margin: 0 0 var(--e-5); padding: 0; }
 @media (hover: hover) { .siguiente:hover .flecha { transform: translateX(8px); } }
 .siguiente:focus-visible { outline: 3px solid var(--lima); outline-offset: 6px; border-radius: var(--r-chico); }
 .ver-caso { margin-top: var(--e-4); }
+
+/* ============ 15. Pantalla de bienvenida (v2.7): logo animado, una vez por visita ============ */
+.splash { display: none; }
+.con-splash .splash {
+  display: grid; place-content: center; justify-items: center; gap: var(--e-5);
+  position: fixed; inset: 0; z-index: 1000; background: var(--tinta-hondo);
+  animation: splash-sale .5s var(--ease-out) 2.1s forwards;
+}
+.splash img { width: min(62vw, 420px); height: auto; }
+.splash-lema { font: 500 clamp(14px, 1.6vw, 18px) var(--f-mono); color: var(--sw-muted); opacity: 0; animation: splash-lema .5s var(--ease-out) .5s forwards; }
+.splash-lema b { color: var(--lima); }
+.con-splash body { overflow: hidden; }
+@keyframes splash-sale { to { opacity: 0; visibility: hidden; } }
+@keyframes splash-lema { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

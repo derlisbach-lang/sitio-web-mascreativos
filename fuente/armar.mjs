@@ -1,10 +1,14 @@
 // Arma las páginas del sitio: cabecera + cuerpo + pie.
 // Uso: node fuente/armar.mjs   (escribe las 5 páginas y las páginas de caso de casos.mjs en la carpeta del sitio)
 import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { casos } from "./casos.mjs";
 const DIR = fileURLToPath(new URL(".", import.meta.url));
 const DEST = fileURLToPath(new URL("..", import.meta.url));
+// versión de CSS y JS por contenido: el navegador no usa una copia vieja guardada en caché
+const ver = (f) => createHash("sha1").update(readFileSync(DEST + f)).digest("hex").slice(0, 8);
+const vCss = ver("css/estilos.css"), vJs = ver("js/sitio.js");
 
 const paginas = [
   { arch: "index.html", id: "inicio", titulo: "+creativos · Publicidad + software, en paralelo", desc: "Agencia de publicidad y desarrollo de software en Costa Rica. Diseñamos la idea y programamos el resto: campañas, contenido, video, sitios, automatizaciones, agentes y aplicaciones." },
@@ -167,10 +171,12 @@ for (const p of todas) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/estilos.css?v=${vCss}">
 <script>try{var t=localStorage.getItem("tema");if(t==="claro"||t==="oscuro")document.documentElement.dataset.tema=t}catch(e){}</script>
+<script>try{if(!sessionStorage.getItem("splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("con-splash");sessionStorage.setItem("splash","1")}}catch(e){}</script>
 </head>
 <body>
+<div class="splash" aria-hidden="true"><img src="img/creativos-logo-animado-sobre-oscuro.svg" alt="" width="1172" height="286"><span class="splash-lema">publicidad <b>+</b> software</span></div>
 ${cab(p.id)}
 <main id="contenido">
 ${cuerpo.trim()}
@@ -178,7 +184,7 @@ ${cuerpo.trim()}
 ${pie}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="js/sitio.js" defer></script>
+<script src="js/sitio.js?v=${vJs}" defer></script>
 </body>
 </html>
 `;

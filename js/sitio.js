@@ -4,6 +4,9 @@
   const CORREO = "derlis@mascreativoscom.com";
   const raiz = document.documentElement;
   const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Si se muestra la pantalla de bienvenida, la portada empieza a moverse cuando se va.
+  const espera = raiz.classList.contains("con-splash") ? 2400 : 0;
+  if (espera) setTimeout(() => raiz.classList.remove("con-splash"), espera + 200);
 
   // ---- Menú en celular
   const btn = document.querySelector(".btn-menu");
@@ -64,7 +67,7 @@
       pre.innerHTML = pintar(i);
       if (i++ < chars.length) setTimeout(paso, chars[i - 1]?.[1] === "\n" ? 180 : 22 + Math.random() * 34);
     };
-    setTimeout(paso, 700);
+    setTimeout(paso, 700 + espera);
   }
 
   // ---- Formulario de contacto: arma el mensaje y lo abre en WhatsApp o en el correo.
@@ -139,7 +142,7 @@
       const tit = document.querySelector(".titular");
       if (tit) {
         const ancho = window.matchMedia("(min-width: 821px)").matches;
-        gsap.timeline({ defaults: { duration: 0.7, ease: salida } })
+        gsap.timeline({ delay: espera / 1000, defaults: { duration: 0.7, ease: salida } })
           .from(".titular .t-pub", { xPercent: ancho ? -8 : 0, y: ancho ? 0 : 16, opacity: 0 })
           .from(".titular .t-sw", { xPercent: ancho ? 8 : 0, y: ancho ? 0 : 16, opacity: 0 }, "<0.06")
           .from(".titular .t-mas", { scale: 0.9, rotate: -90, opacity: 0, duration: 0.5 }, "<0.15")
