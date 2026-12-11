@@ -24,6 +24,31 @@ export const casos = [
     ],
   },
   {
+    slug: "licitamas",
+    mock: "licitamas",
+    nombre: "LicitaMás",
+    indice: "software · producto propio",
+    desc: "Caso: LicitaMás, nuestra plataforma para licitar en SICOP. Buscador de concursos, avisos diarios y ofertas armadas con salarios y cargas oficiales.",
+    entrada: "Nuestra plataforma para que las empresas le vendan al Estado: encuentra los concursos, vigila SICOP y arma la oferta con cálculos oficiales.",
+    ficha: [["Para", "Empresas que le venden al Estado"], ["Qué hicimos", "Marca, sitio y aplicación multiempresa"], ["Tecnología", "Node.js · IA · servidor propio"], ["Sitio", "licitamascr.com", "https://licitamascr.com"]],
+    medio: { img: "img/mock/licitamas-pc.jpg", ancho: 1100, alto: 2100, alt: "Sitio de LicitaMás" },
+    reto: "Licitar con el Estado asusta a muchas empresas: hay que encontrar el concurso, leer el cartel completo y armar una oferta sin un error. Casi nunca se pierde por falta de capacidad para hacer el trabajo, sino por un detalle de la oferta.",
+    pub: "La marca LicitaMás y un sitio que explica en lenguaje sencillo cómo funciona una licitación, con planes claros y una demo para agendar.",
+    sw: "Un buscador público de concursos abiertos por actividad, zona y monto, y una aplicación multiempresa donde cada cliente configura lo suyo y recibe por correo cada concurso nuevo con el informe del cartel.",
+    sw2: "La oferta se arma con salarios del decreto del MTSS y cargas de la CCSS al día: carta, declaraciones juradas, oferta económica con montos en letras, estructura del precio, fórmula de reajuste y anexos confidenciales aparte.",
+    hoy: [
+      "Revisa SICOP todos los días y las fuentes oficiales (MTSS y CCSS) al menos cada 8 días.",
+      "Atiende jardinería, chapia, mantenimiento, construcción, cámaras, aires acondicionados, limpieza y mensajería.",
+      "El cliente elige el concurso, confirma su utilidad y sus costos, revisa la oferta, la firma y la sube; lo demás lo hace LicitaMás.",
+      "Una persona verifica cada cálculo antes de entregar la oferta.",
+    ],
+    galeria: [
+      { img: "img/gal-licitamas-oferta.jpg", ancho: 1400, alto: 515, alt: "Ejemplo de oferta económica armada por LicitaMás, con montos en letras y estructura del precio" },
+      { img: "img/gal-licitamas-decide.jpg", ancho: 1400, alto: 470, alt: "Usted decide, nosotros hacemos el trabajo: lo que hace el cliente y lo que hace LicitaMás" },
+      { img: "img/gal-licitamas-pierden.jpg", ancho: 1400, alto: 376, alt: "Por qué se pierden concursos que se podían ganar: errores de digitación, requisitos y precio" },
+    ],
+  },
+  {
     slug: "muebles",
     nombre: "Muebles en melamina",
     indice: "software + video",
@@ -47,6 +72,7 @@ export const casos = [
   },
   {
     slug: "sebana-reservas",
+    mock: "sebana",
     nombre: "Reservas del Centro de Recreo SEBANA",
     indice: "software",
     desc: "Caso: el sitio de reservas y pagos en línea del Centro de Recreo SEBANA, con el asistente Hazel que responde la disponibilidad por WhatsApp.",
@@ -70,6 +96,7 @@ export const casos = [
   },
   {
     slug: "mas-que-pollo",
+    mock: "mqp",
     nombre: "Más que Pollo: pedidos y panel",
     indice: "software · frontend + backend",
     desc: "Caso: Más que Pollo. El sitio de pedidos por sucursal y el panel administrativo con ventas, cajas, inventario y cierres diarios.",
@@ -91,13 +118,14 @@ export const casos = [
   },
   {
     slug: "alai",
+    mock: "alai",
     nombre: "Alai Boutique",
     indice: "software · frontend + backend",
     desc: "Caso: Alai Boutique. El sitio y la tienda en línea de una boutique de ropa para mujer, con catálogo, cuenta de cliente y carrito.",
     entrada: "El sitio web completo de una boutique de ropa para mujer, con su tienda en línea.",
     ficha: [["Cliente", "Alai Boutique"], ["Qué hicimos", "Sitio web y tienda en línea"], ["Alcance", "Frontend + backend + e-commerce"], ["Sitio", "alaiboutique.com", "https://www.alaiboutique.com"]],
     medio: { img: "img/caso-alai.jpg", ancho: 1600, alto: 1200, alt: "Portada de la tienda en línea de Alai Boutique: nueva colección, con menú, búsqueda, favoritos y carrito" },
-    reto: "Una boutique que vende por redes necesitaba una tienda propia donde la clienta pueda ver toda la colección, guardar lo que le gusta y comprar sin escribir por mensaje.",
+    reto: "Una boutique de ropa para mujer necesitaba una tienda propia donde la clienta pueda ver toda la colección, guardar lo que le gusta y comprar sin escribir por mensaje.",
     sw: "El frontend, el backend y el comercio electrónico: catálogo por categorías, nuevos ingresos, ofertas, favoritos, cuenta de cliente y carrito de compras.",
     hoy: [
       "La colección se recorre por categorías: vestidos, blusas, enterizos, sets, vestidos de baño y sandalias.",
@@ -112,6 +140,7 @@ export const casos = [
   },
   {
     slug: "mariam",
+    mock: "mariam",
     nombre: "Mariam Enfermera",
     indice: "software · frontend + backend",
     desc: "Caso: Mariam Enfermera. El sitio de una enfermera con servicios a domicilio, con citas y WhatsApp.",

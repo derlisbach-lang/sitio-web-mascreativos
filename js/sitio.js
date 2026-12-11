@@ -125,6 +125,20 @@
     } else intentar();
   }
 
+  // ---- Mockups 3D: se inclinan hacia el cursor y sus capturas se recorren solo mientras se ven.
+  document.querySelectorAll(".mockup").forEach((mk) => {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => mk.classList.toggle("en-vista", e.isIntersecting), { threshold: 0.2 }).observe(mk);
+    }
+    if (reducir || !window.matchMedia("(hover: hover)").matches) return;
+    mk.addEventListener("pointermove", (e) => {
+      const r = mk.getBoundingClientRect();
+      mk.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      mk.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+    mk.addEventListener("pointerleave", () => { mk.style.setProperty("--px", 0); mk.style.setProperty("--py", 0); });
+  });
+
   const anio = document.querySelector("[data-anio]");
   if (anio) anio.textContent = new Date().getFullYear();
 
@@ -163,6 +177,12 @@
       // 3. Imágenes y videos de trabajos: se descubren de abajo hacia arriba.
       gsap.utils.toArray(".revela").forEach((el) => {
         gsap.fromTo(el, { clipPath: "inset(18% 0% 0% 0% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 0.9, ease: salida, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      });
+
+      // 3b. Los mockups giran un poco mientras se recorren con el scroll.
+      gsap.utils.toArray(".mockup").forEach((mk) => {
+        const s = mk.closest(".proyecto.inv") ? -1 : 1;
+        gsap.fromTo(mk, { "--giro": `${-12 * s}deg` }, { "--giro": `${8 * s}deg`, ease: "none", scrollTrigger: { trigger: mk, start: "top bottom", end: "bottom top", scrub: 0.6 } });
       });
 
       // 4. Los chevrones del proceso se encienden en orden: avance.

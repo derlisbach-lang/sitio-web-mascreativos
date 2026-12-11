@@ -9,6 +9,12 @@ const DEST = fileURLToPath(new URL("..", import.meta.url));
 // versión de CSS y JS por contenido: el navegador no usa una copia vieja guardada en caché
 const ver = (f) => createHash("sha1").update(readFileSync(DEST + f)).digest("hex").slice(0, 8);
 const vCss = ver("css/estilos.css"), vJs = ver("js/sitio.js");
+const v3d = ver("js/simbolo3d.js");
+const THREE_V = "0.170.0";
+const extraInicio = {
+  head: `<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@${THREE_V}/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@${THREE_V}/examples/jsm/"}}</script>`,
+  body: `<script type="module" src="js/simbolo3d.js?v=${v3d}"></script>`,
+};
 
 const paginas = [
   { arch: "index.html", id: "inicio", titulo: "+creativos · Publicidad + software, en paralelo", desc: "Agencia de publicidad y desarrollo de software en Costa Rica. Diseñamos la idea y programamos el resto: campañas, contenido, video, sitios, automatizaciones, agentes y aplicaciones." },
@@ -76,6 +82,27 @@ ${nav.map(([h, , t]) => `          <li><a href="${h}">${t}</a></li>`).join("\n")
 </footer>
 <a class="wa" href="https://wa.me/50687638970?text=${encodeURIComponent("Hola, +creativos. Quiero contarles un proyecto.")}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${icoChat}<span>Escríbanos</span></a>`;
 
+// ---- Mockup 3D (laptop + celular) con capturas reales que se desplazan solas: <!--mockup:slug[:inv]-->
+const MOCKS = {
+  sebana: { pc: 2100, nombre: "Reservas del Centro de Recreo SEBANA" },
+  mqp: { pc: 1604, nombre: "Más que Pollo" },
+  alai: { pc: 2100, nombre: "Alai Boutique" },
+  mariam: { pc: 2100, nombre: "Mariam Enfermera" },
+  licitamas: { pc: 2100, nombre: "LicitaMás" },
+};
+const mockup = (slug, inv = false) => {
+  const m = MOCKS[slug];
+  const moverPc = ((1 - 0.625 / (m.pc / 1100)) * -100).toFixed(1);
+  const moverCel = ((1 - (844 / 390) / (2500 / 450)) * -100).toFixed(1);
+  return `<div class="mockup${inv ? " mk-inv" : ""}" role="img" aria-label="${esc(m.nombre)} en computadora y en celular">
+        <div class="mk-escena">
+          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:${moverPc}%"><img src="img/mock/${slug}-pc.jpg" alt="" loading="lazy" width="1100" height="${m.pc}"></div></div><div class="mk-base" aria-hidden="true"></div></div>
+          <div class="mk-cel"><div class="mk-vista" style="--mover:${moverCel}%"><img src="img/mock/${slug}-cel.jpg" alt="" loading="lazy" width="450" height="2500"></div></div>
+        </div>
+      </div>`;
+};
+const conMockups = (html) => html.replace(/<!--mockup:([a-z]+)(:inv)?-->/g, (_, slug, inv) => mockup(slug, !!inv));
+
 // ---- Páginas de caso (una por proyecto), con los datos de casos.mjs
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const medioCaso = (m) => m.video
@@ -100,7 +127,7 @@ ${c.ficha.map(([k, v, url]) => `      <div><dt>${esc(k)}</dt><dd>${url ? `<a cla
 </section>
 
 <section class="caso-medio">
-  <div class="contenedor"><div class="video revela"${c.medio.img ? ` style="aspect-ratio:${c.medio.ancho}/${c.medio.alto}"` : ""}>${medioCaso(c.medio)}</div></div>
+  <div class="contenedor">${c.mock ? `<div class="caso-mock">${mockup(c.mock)}</div>` : `<div class="video revela"${c.medio.img ? ` style="aspect-ratio:${c.medio.ancho}/${c.medio.alto}"` : ""}>${medioCaso(c.medio)}</div>`}</div>
 </section>
 
 <div class="franja">
@@ -147,7 +174,7 @@ ${c.galeria.map((g) => `    <figure class="revela${g.ancho / g.alto > 2 ? " anch
 };
 
 const todas = [
-  ...paginas.map((p) => ({ ...p, cuerpo: readFileSync(DIR + "cuerpos/" + p.id + ".html", "utf8") })),
+  ...paginas.map((p) => ({ ...p, cuerpo: conMockups(readFileSync(DIR + "cuerpos/" + p.id + ".html", "utf8")) })),
   ...casos.map((c, i) => ({ arch: `caso-${c.slug}.html`, id: "portafolio", titulo: `${c.nombre} · Caso · +creativos`, desc: c.desc, og: c.medio.poster || c.medio.img, cuerpo: cuerpoCaso(c, i) })),
 ];
 
@@ -171,7 +198,7 @@ for (const p of todas) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=${vCss}">
+<link rel="stylesheet" href="css/estilos.css?v=${vCss}">${p.id === "inicio" ? "\n" + extraInicio.head : ""}
 <script>try{var t=localStorage.getItem("tema");if(t==="claro"||t==="oscuro")document.documentElement.dataset.tema=t}catch(e){}</script>
 <script>try{if(!sessionStorage.getItem("splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("con-splash");sessionStorage.setItem("splash","1")}}catch(e){}</script>
 </head>
@@ -184,7 +211,7 @@ ${cuerpo.trim()}
 ${pie}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="js/sitio.js?v=${vJs}" defer></script>
+<script src="js/sitio.js?v=${vJs}" defer></script>${p.id === "inicio" ? "\n" + extraInicio.body : ""}
 </body>
 </html>
 `;
