@@ -98,6 +98,30 @@
     ["nombre", "mensaje"].forEach((n) => form[n].addEventListener("input", () => { if (form[n].value.trim()) marcarCampo(form[n], false); }));
   }
 
+  // ---- Reel de portada: se reproduce solo (sin sonido) si la persona no pidió menos movimiento;
+  // se pausa fuera de pantalla y tiene botón de pausa (WCAG 2.2.2).
+  const reel = document.querySelector(".reel-video");
+  const reelBtn = document.querySelector(".reel-btn");
+  if (reel && reelBtn) {
+    let pausadoPorPersona = reducir;
+    const pintarBtn = () => {
+      reelBtn.setAttribute("aria-pressed", String(pausadoPorPersona));
+      reelBtn.querySelector("span").textContent = pausadoPorPersona ? "ver video" : "pausa";
+      reelBtn.setAttribute("aria-label", pausadoPorPersona ? "Reproducir el video" : "Pausar el video");
+    };
+    const intentar = () => { if (!pausadoPorPersona) reel.play().catch(() => {}); };
+    reelBtn.hidden = false;
+    pintarBtn();
+    reelBtn.addEventListener("click", () => {
+      pausadoPorPersona = !pausadoPorPersona;
+      pausadoPorPersona ? reel.pause() : reel.play().catch(() => {});
+      pintarBtn();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { e.isIntersecting ? intentar() : reel.pause(); }, { threshold: 0.25 }).observe(reel);
+    } else intentar();
+  }
+
   const anio = document.querySelector("[data-anio]");
   if (anio) anio.textContent = new Date().getFullYear();
 

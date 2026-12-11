@@ -1,7 +1,8 @@
 // Arma las páginas del sitio: cabecera + cuerpo + pie.
-// Uso: node fuente/armar.mjs   (escribe las 5 páginas en la carpeta del sitio)
+// Uso: node fuente/armar.mjs   (escribe las 5 páginas y las páginas de caso de casos.mjs en la carpeta del sitio)
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { casos } from "./casos.mjs";
 const DIR = fileURLToPath(new URL(".", import.meta.url));
 const DEST = fileURLToPath(new URL("..", import.meta.url));
 
@@ -71,8 +72,83 @@ ${nav.map(([h, , t]) => `          <li><a href="${h}">${t}</a></li>`).join("\n")
 </footer>
 <a class="wa" href="https://wa.me/50687638970?text=${encodeURIComponent("Hola, +creativos. Quiero contarles un proyecto.")}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${icoChat}<span>Escríbanos</span></a>`;
 
-for (const p of paginas) {
-  const cuerpo = readFileSync(DIR + "cuerpos/" + p.id + ".html", "utf8");
+// ---- Páginas de caso (una por proyecto), con los datos de casos.mjs
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const medioCaso = (m) => m.video
+  ? `<video controls preload="metadata" playsinline poster="${m.poster}" width="1280" height="720" aria-label="${esc(m.etiqueta)}"><source src="${m.video}" type="video/mp4"></video>`
+  : `<img src="${m.img}" alt="${esc(m.alt)}" width="${m.ancho}" height="${m.alto}" fetchpriority="high">`;
+const cuerpoCaso = (c, i) => {
+  const sig = casos[(i + 1) % casos.length];
+  return `<section class="cabeza-pag caso-cab">
+  <div class="contenedor">
+    <a class="volver" href="portafolio.html#${c.slug}"><span aria-hidden="true">&lt;</span> Portafolio</a>
+    <div class="rej">
+      <div>
+        <span class="indice">${esc(c.indice)}</span>
+        <h1>${esc(c.nombre)}</h1>
+      </div>
+      <p class="entrada">${esc(c.entrada)}</p>
+    </div>
+    <dl class="ficha">
+${c.ficha.map(([k, v, url]) => `      <div><dt>${esc(k)}</dt><dd>${url ? `<a class="enlace" href="${url}" target="_blank" rel="noopener">${esc(v)} <span class="flecha" aria-hidden="true">&gt;</span></a>` : esc(v)}</dd></div>`).join("\n")}
+    </dl>
+  </div>
+</section>
+
+<section class="caso-medio">
+  <div class="contenedor"><div class="video revela"${c.medio.img ? ` style="aspect-ratio:${c.medio.ancho}/${c.medio.alto}"` : ""}>${medioCaso(c.medio)}</div></div>
+</section>
+
+<div class="franja">
+  <section class="carriles" aria-label="El caso">
+    <div class="carril pub">
+      <p class="ojo">el punto de partida</p>
+      <p class="caso-texto">${esc(c.reto)}</p>
+${c.pub ? `      <p class="ojo caso-ojo2">lo que se dijo</p>
+      <p class="caso-texto">${esc(c.pub)}</p>` : ""}
+    </div>
+    <div class="carril sw">
+      <p class="ojo">lo que se programó</p>
+      <p class="caso-texto">${esc(c.sw)}</p>
+${c.sw2 ? `      <p class="caso-texto">${esc(c.sw2)}</p>` : ""}
+    </div>
+    <div class="costura" aria-hidden="true"><span>+</span></div>
+  </section>
+</div>
+
+<section class="seccion caso-hoy">
+  <div class="contenedor">
+    <h2 class="titulo-sec">Cómo funciona hoy.</h2>
+    <ul class="filas">
+${c.hoy.map((h) => `      <li><p>${esc(h)}</p></li>`).join("\n")}
+    </ul>
+  </div>
+</section>
+
+<section class="caso-galeria" aria-label="Más imágenes del proyecto">
+  <div class="contenedor galeria">
+${c.galeria.map((g) => `    <figure class="revela${g.ancho / g.alto > 2 ? " ancha" : ""}"><img src="${g.img}" alt="${esc(g.alt)}" loading="lazy" width="${g.ancho}" height="${g.alto}"></figure>`).join("\n")}
+  </div>
+</section>
+
+<section class="seccion osc">
+  <div class="contenedor llamado">
+    <div>
+      <a class="siguiente" href="caso-${sig.slug}.html"><span class="ojo">siguiente caso</span><span class="sig-nombre">${esc(sig.nombre)} <span class="flecha" aria-hidden="true">&gt;</span></span></a>
+      <div class="botones"><a class="btn btn-lima" href="contacto.html">Cuéntenos su proyecto <span class="flecha">&gt;</span></a><a class="btn btn-linea" href="portafolio.html">Todos los trabajos</a></div>
+    </div>
+    <div class="patron" aria-hidden="true"></div>
+  </div>
+</section>`;
+};
+
+const todas = [
+  ...paginas.map((p) => ({ ...p, cuerpo: readFileSync(DIR + "cuerpos/" + p.id + ".html", "utf8") })),
+  ...casos.map((c, i) => ({ arch: `caso-${c.slug}.html`, id: "portafolio", titulo: `${c.nombre} · Caso · +creativos`, desc: c.desc, og: c.medio.poster || c.medio.img, cuerpo: cuerpoCaso(c, i) })),
+];
+
+for (const p of todas) {
+  const cuerpo = p.cuerpo;
   const html = `<!DOCTYPE html>
 <html lang="es-CR">
 <head>
@@ -83,7 +159,7 @@ for (const p of paginas) {
 <meta name="theme-color" content="#0A1A3F">
 <meta property="og:title" content="${p.titulo}">
 <meta property="og:description" content="${p.desc}">
-<meta property="og:image" content="img/poster-logo.jpg">
+<meta property="og:image" content="${p.og || "img/poster-logo.jpg"}">
 <meta property="og:locale" content="es_CR">
 <link rel="icon" href="img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">

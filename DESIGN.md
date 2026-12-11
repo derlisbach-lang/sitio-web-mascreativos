@@ -73,6 +73,7 @@ Ver el final del archivo («Registro»).
 
 ## Registro
 
+- **v2.6 · 10 dic 2026:** tras comparar con Clay, KOTA, Noomo y BASIC/DEPT: (1) **reel de portada** de 23 s, sin sonido, hecho con material real (Vigilante, Muebles, capturas de SEBANA, Más que Pollo, Alai y Mariam, y el logo), que cruza la costura de la portada; se reproduce solo si no hay «reducir movimiento», se pausa fuera de pantalla y tiene botón de pausa (WCAG 2.2.2). Solo MP4 H.264 (un WebM VP9 dio error de decodificación y el navegador no pasaba al MP4). (2) **La cinta de clientes sube** justo debajo del reel, sin cifras (la persona pidió solo los logos). (3) **Una página por caso** (`caso-<slug>.html`, generadas desde `fuente/casos.mjs`): ficha, medio grande, «el punto de partida» y «lo que se dijo» en el carril claro y «lo que se programó» en el oscuro con la costura +, «Cómo funciona hoy», galería y «siguiente caso». Solo hechos de cada proyecto: sin métricas inventadas.
 - **v2.5 · 9 dic 2026:** el logo animado del sitio usa la misma animación del ícono de la firma de correo (ciclo de 3 s: el + gira 90° y late; el > avanza y vuelve). Con movimiento reducido se ve el logo fijo.
 - **v2.4 · 9 dic 2026:** portafolio: Más que Pollo (pedidos + panel), Alai Boutique y Mariam Enfermera, con capturas reales de cada sitio. Cliente nuevo en la cinta: LicitaMás.
 - **v2.3 · 9 dic 2026:** portafolio: «Reservas del Centro de Recreo SEBANA» (captura del sitio y arte de Hazel encimado, recurso editorial). Clientes: se suma Mariam Enfermera a la cinta.
