@@ -1,6 +1,6 @@
 // Arma las páginas del sitio: cabecera + cuerpo + pie.
 // Uso: node fuente/armar.mjs   (escribe las 5 páginas y las páginas de caso de casos.mjs en la carpeta del sitio)
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { casos } from "./casos.mjs";
@@ -102,6 +102,11 @@ const mockup = (slug, inv = false) => {
       </div>`;
 };
 const conMockups = (html) => html.replace(/<!--mockup:([a-z]+)(:inv)?-->/g, (_, slug, inv) => mockup(slug, !!inv));
+
+// ---- Imágenes en WebP: si existe la versión .webp, la página la usa (las .jpg/.png quedan para og:image)
+const aWebp = (html) => html
+  .replace(/(src|poster)="(img\/[^"]+)\.(jpg|png)"/g, (m, at, base) => existsSync(DEST + base + ".webp") ? `${at}="${base}.webp"` : m)
+  .replace(/url\(\.\.\/(img\/[^)]+)\.png\)/g, (m, base) => existsSync(DEST + base + ".webp") ? `url(../${base}.webp)` : m);
 
 // ---- Páginas de caso (una por proyecto), con los datos de casos.mjs
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -215,6 +220,6 @@ ${pie}
 </body>
 </html>
 `;
-  writeFileSync(DEST + p.arch, html);
+  writeFileSync(DEST + p.arch, aWebp(html));
   console.log("ok", p.arch);
 }

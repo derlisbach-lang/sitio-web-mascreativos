@@ -7,7 +7,17 @@
 
 <section style="padding-bottom:var(--sec)">
   <div class="contenedor">
-    <article class="proyecto" id="vigilante">
+    <div class="filtros-caja" hidden>
+      <ul class="filtros" aria-label="Filtrar proyectos">
+        <li><button type="button" data-filtro="" aria-pressed="true">Todos</button></li>
+        <li><button type="button" data-filtro="software" aria-pressed="false">Software a la medida</button></li>
+        <li><button type="button" data-filtro="sitios" aria-pressed="false">Sitios web</button></li>
+        <li><button type="button" data-filtro="video" aria-pressed="false">Video</button></li>
+        <li><button type="button" data-filtro="marca" aria-pressed="false">Marca</button></li>
+      </ul>
+      <p class="filtros-cuenta" aria-live="polite"></p>
+    </div>
+    <article class="proyecto" id="vigilante" data-cat="software video">
       <div class="video revela">
         <video controls preload="none" playsinline poster="img/caso-vigilante.jpg" width="1280" height="720" aria-label="Video del Vigilante SICOP">
           <source src="video/vigilante-sicop.mp4" type="video/mp4">
@@ -26,7 +36,7 @@
       </div>
     </article>
 
-    <article class="proyecto inv" id="licitamas">
+    <article class="proyecto inv" id="licitamas" data-cat="software marca">
       <div class="medios"><!--mockup:licitamas--></div>
       <div class="texto">
         <span class="indice">software · producto propio</span>
@@ -39,7 +49,7 @@
       </div>
     </article>
 
-    <article class="proyecto" id="muebles">
+    <article class="proyecto" id="muebles" data-cat="software video">
       <div class="video revela">
         <video controls preload="none" playsinline poster="img/caso-muebles.jpg" width="1280" height="720" aria-label="Video del sistema de muebles en melamina">
           <source src="video/muebles-melamina.mp4" type="video/mp4">
@@ -58,7 +68,7 @@
       </div>
     </article>
 
-    <article class="proyecto inv" id="sebana-reservas">
+    <article class="proyecto inv" id="sebana-reservas" data-cat="software sitios">
       <div class="medios"><!--mockup:sebana--></div>
       <div class="texto">
         <span class="indice">software</span>
@@ -71,7 +81,7 @@
       </div>
     </article>
 
-    <article class="proyecto" id="mas-que-pollo">
+    <article class="proyecto" id="mas-que-pollo" data-cat="software sitios marca">
       <div class="medios"><!--mockup:mqp--></div>
       <div class="texto">
         <span class="indice">software · frontend + backend</span>
@@ -84,7 +94,7 @@
       </div>
     </article>
 
-    <article class="proyecto inv" id="alai">
+    <article class="proyecto inv" id="alai" data-cat="sitios">
       <div class="medios"><!--mockup:alai--></div>
       <div class="texto">
         <span class="indice">software · frontend + backend</span>
@@ -97,7 +107,7 @@
       </div>
     </article>
 
-    <article class="proyecto" id="mariam">
+    <article class="proyecto" id="mariam" data-cat="sitios">
       <div class="medios"><!--mockup:mariam--></div>
       <div class="texto">
         <span class="indice">software · frontend + backend</span>
@@ -110,7 +120,7 @@
       </div>
     </article>
 
-    <article class="proyecto inv" id="marca">
+    <article class="proyecto inv" id="marca" data-cat="marca video">
       <div class="video revela">
         <video controls preload="none" playsinline poster="img/poster-logo.jpg" width="1280" height="720" aria-label="Animación del logo de +creativos">
           <source src="video/logo-lanzamiento.mp4" type="video/mp4">

@@ -139,6 +139,28 @@
     mk.addEventListener("pointerleave", () => { mk.style.setProperty("--px", 0); mk.style.setProperty("--py", 0); });
   });
 
+  // ---- Filtros del portafolio (sin JS se ven todos los proyectos)
+  const filtrosCaja = document.querySelector(".filtros-caja");
+  if (filtrosCaja) {
+    const proyectos = [...document.querySelectorAll(".proyecto[data-cat]")];
+    const cuenta = filtrosCaja.querySelector(".filtros-cuenta");
+    const botones = [...filtrosCaja.querySelectorAll("[data-filtro]")];
+    filtrosCaja.hidden = false;
+    const aplicar = (f) => {
+      let n = 0, primero = true;
+      proyectos.forEach((pr) => {
+        const ve = !f || pr.dataset.cat.split(" ").includes(f);
+        pr.hidden = !ve;
+        pr.classList.toggle("primero-visible", ve && primero);
+        if (ve) { n++; primero = false; }
+      });
+      botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filtro === f)));
+      cuenta.textContent = f ? `${n} de ${proyectos.length} proyectos` : "";
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    };
+    botones.forEach((b) => b.addEventListener("click", () => aplicar(b.dataset.filtro)));
+  }
+
   const anio = document.querySelector("[data-anio]");
   if (anio) anio.textContent = new Date().getFullYear();
 
@@ -167,7 +189,14 @@
       // 2. El + de la costura gira mientras se recorren los carriles.
       document.querySelectorAll(".carriles").forEach((sec) => {
         const mas = sec.querySelector(".costura span");
-        if (mas) gsap.to(mas, { rotate: 180, ease: "none", scrollTrigger: { trigger: sec, start: "top center", end: "bottom center", scrub: 0.6 } });
+        // gira de a 90° (como el logo), nunca queda a medio camino en forma de «×»
+        if (mas) {
+          let paso = 0;
+          ScrollTrigger.create({ trigger: sec, start: "top center", end: "bottom center", onUpdate: (st) => {
+            const p = Math.round(st.progress * 2);
+            if (p !== paso) { paso = p; gsap.to(mas, { rotate: p * 90, duration: 0.45, ease: "back.out(1.6)", overwrite: true }); }
+          } });
+        }
         // las filas de cada carril llegan en orden, una vez
         sec.querySelectorAll(".filas").forEach((lista) => {
           gsap.from(lista.children, { y: 14, opacity: 0, duration: 0.45, stagger: 0.05, ease: salida, scrollTrigger: { trigger: lista, start: "top 85%", once: true } });
@@ -188,11 +217,8 @@
       // 4. Los chevrones del proceso se encienden en orden: avance.
       const proceso = document.querySelector(".proceso");
       if (proceso) {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: proceso, start: "top 80%", once: true } });
-        proceso.querySelectorAll(":scope > li").forEach((li) => {
-          if (li.classList.contains("paso")) tl.from(li, { opacity: 0, y: 12, duration: 0.4, ease: salida }, ">-0.15");
-          else tl.from(li, { opacity: 0, x: -10, duration: 0.25, ease: salida }, ">-0.1");
-        });
+        // entrada corta: los cuatro pasos quedan completos en menos de un segundo
+        gsap.from(proceso.querySelectorAll(":scope > li"), { opacity: 0, y: 10, duration: 0.35, stagger: 0.07, ease: salida, scrollTrigger: { trigger: proceso, start: "top 90%", once: true } });
       }
     });
   })();

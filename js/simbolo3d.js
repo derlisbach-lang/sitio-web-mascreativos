@@ -145,8 +145,8 @@ function iniciar() {
       piezaMas.scale.setScalar(late);
       const av = c > 1.2 && c < 1.7 ? Math.sin(((c - 1.2) / 0.5) * Math.PI) * 0.12 : 0;
       // al bajar, las dos piezas se separan
-      piezaFle.position.set(av + p * 0.45, p * -0.15, p * 0.4);
-      piezaMas.position.set(cMas.x - p * 0.45, cMas.y + p * 0.25, p * 0.6);
+      piezaFle.position.set(av + p * 0.3, p * -0.15, p * 0.4);
+      piezaMas.position.set(cMas.x - p * 0.3, cMas.y + p * 0.25, p * 0.6);
       simbolo.rotation.y = -0.38 + Math.sin(t * 0.5) * 0.18 + cx * 0.7 + p * 0.6;
       simbolo.rotation.x = -0.1 + cy * 0.45 - p * 0.3;
     }

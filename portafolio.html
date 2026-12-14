@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=a6721965">
+<link rel="stylesheet" href="css/estilos.css?v=fcda9102">
 <script>try{var t=localStorage.getItem("tema");if(t==="claro"||t==="oscuro")document.documentElement.dataset.tema=t}catch(e){}</script>
 <script>try{if(!sessionStorage.getItem("splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("con-splash");sessionStorage.setItem("splash","1")}}catch(e){}</script>
 </head>
@@ -51,9 +51,19 @@
 
 <section style="padding-bottom:var(--sec)">
   <div class="contenedor">
-    <article class="proyecto" id="vigilante">
+    <div class="filtros-caja" hidden>
+      <ul class="filtros" aria-label="Filtrar proyectos">
+        <li><button type="button" data-filtro="" aria-pressed="true">Todos</button></li>
+        <li><button type="button" data-filtro="software" aria-pressed="false">Software a la medida</button></li>
+        <li><button type="button" data-filtro="sitios" aria-pressed="false">Sitios web</button></li>
+        <li><button type="button" data-filtro="video" aria-pressed="false">Video</button></li>
+        <li><button type="button" data-filtro="marca" aria-pressed="false">Marca</button></li>
+      </ul>
+      <p class="filtros-cuenta" aria-live="polite"></p>
+    </div>
+    <article class="proyecto" id="vigilante" data-cat="software video">
       <div class="video revela">
-        <video controls preload="none" playsinline poster="img/caso-vigilante.jpg" width="1280" height="720" aria-label="Video del Vigilante SICOP">
+        <video controls preload="none" playsinline poster="img/caso-vigilante.webp" width="1280" height="720" aria-label="Video del Vigilante SICOP">
           <source src="video/vigilante-sicop.mp4" type="video/mp4">
         </video>
       </div>
@@ -70,11 +80,11 @@
       </div>
     </article>
 
-    <article class="proyecto inv" id="licitamas">
+    <article class="proyecto inv" id="licitamas" data-cat="software marca">
       <div class="medios"><div class="mockup" role="img" aria-label="LicitaMás en computadora y en celular">
         <div class="mk-escena">
-          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:-67.3%"><img src="img/mock/licitamas-pc.jpg" alt="" loading="lazy" width="1100" height="2100"></div></div><div class="mk-base" aria-hidden="true"></div></div>
-          <div class="mk-cel"><div class="mk-vista" style="--mover:-61.0%"><img src="img/mock/licitamas-cel.jpg" alt="" loading="lazy" width="450" height="2500"></div></div>
+          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:-67.3%"><img src="img/mock/licitamas-pc.webp" alt="" loading="lazy" width="1100" height="2100"></div></div><div class="mk-base" aria-hidden="true"></div></div>
+          <div class="mk-cel"><div class="mk-vista" style="--mover:-61.0%"><img src="img/mock/licitamas-cel.webp" alt="" loading="lazy" width="450" height="2500"></div></div>
         </div>
       </div></div>
       <div class="texto">
@@ -88,9 +98,9 @@
       </div>
     </article>
 
-    <article class="proyecto" id="muebles">
+    <article class="proyecto" id="muebles" data-cat="software video">
       <div class="video revela">
-        <video controls preload="none" playsinline poster="img/caso-muebles.jpg" width="1280" height="720" aria-label="Video del sistema de muebles en melamina">
+        <video controls preload="none" playsinline poster="img/caso-muebles.webp" width="1280" height="720" aria-label="Video del sistema de muebles en melamina">
           <source src="video/muebles-melamina.mp4" type="video/mp4">
         </video>
       </div>
@@ -107,11 +117,11 @@
       </div>
     </article>
 
-    <article class="proyecto inv" id="sebana-reservas">
+    <article class="proyecto inv" id="sebana-reservas" data-cat="software sitios">
       <div class="medios"><div class="mockup" role="img" aria-label="Reservas del Centro de Recreo SEBANA en computadora y en celular">
         <div class="mk-escena">
-          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:-67.3%"><img src="img/mock/sebana-pc.jpg" alt="" loading="lazy" width="1100" height="2100"></div></div><div class="mk-base" aria-hidden="true"></div></div>
-          <div class="mk-cel"><div class="mk-vista" style="--mover:-61.0%"><img src="img/mock/sebana-cel.jpg" alt="" loading="lazy" width="450" height="2500"></div></div>
+          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:-67.3%"><img src="img/mock/sebana-pc.webp" alt="" loading="lazy" width="1100" height="2100"></div></div><div class="mk-base" aria-hidden="true"></div></div>
+          <div class="mk-cel"><div class="mk-vista" style="--mover:-61.0%"><img src="img/mock/sebana-cel.webp" alt="" loading="lazy" width="450" height="2500"></div></div>
         </div>
       </div></div>
       <div class="texto">
@@ -125,11 +135,11 @@
       </div>
     </article>
 
-    <article class="proyecto" id="mas-que-pollo">
+    <article class="proyecto" id="mas-que-pollo" data-cat="software sitios marca">
       <div class="medios"><div class="mockup" role="img" aria-label="Más que Pollo en computadora y en celular">
         <div class="mk-escena">
-          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:-57.1%"><img src="img/mock/mqp-pc.jpg" alt="" loading="lazy" width="1100" height="1604"></div></div><div class="mk-base" aria-hidden="true"></div></div>
-          <div class="mk-cel"><div class="mk-vista" style="--mover:-61.0%"><img src="img/mock/mqp-cel.jpg" alt="" loading="lazy" width="450" height="2500"></div></div>
+          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:-57.1%"><img src="img/mock/mqp-pc.webp" alt="" loading="lazy" width="1100" height="1604"></div></div><div class="mk-base" aria-hidden="true"></div></div>
+          <div class="mk-cel"><div class="mk-vista" style="--mover:-61.0%"><img src="img/mock/mqp-cel.webp" alt="" loading="lazy" width="450" height="2500"></div></div>
         </div>
       </div></div>
       <div class="texto">
@@ -143,11 +153,11 @@
       </div>
     </article>
 
-    <article class="proyecto inv" id="alai">
+    <article class="proyecto inv" id="alai" data-cat="sitios">
       <div class="medios"><div class="mockup" role="img" aria-label="Alai Boutique en computadora y en celular">
         <div class="mk-escena">
-          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:-67.3%"><img src="img/mock/alai-pc.jpg" alt="" loading="lazy" width="1100" height="2100"></div></div><div class="mk-base" aria-hidden="true"></div></div>
-          <div class="mk-cel"><div class="mk-vista" style="--mover:-61.0%"><img src="img/mock/alai-cel.jpg" alt="" loading="lazy" width="450" height="2500"></div></div>
+          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:-67.3%"><img src="img/mock/alai-pc.webp" alt="" loading="lazy" width="1100" height="2100"></div></div><div class="mk-base" aria-hidden="true"></div></div>
+          <div class="mk-cel"><div class="mk-vista" style="--mover:-61.0%"><img src="img/mock/alai-cel.webp" alt="" loading="lazy" width="450" height="2500"></div></div>
         </div>
       </div></div>
       <div class="texto">
@@ -161,11 +171,11 @@
       </div>
     </article>
 
-    <article class="proyecto" id="mariam">
+    <article class="proyecto" id="mariam" data-cat="sitios">
       <div class="medios"><div class="mockup" role="img" aria-label="Mariam Enfermera en computadora y en celular">
         <div class="mk-escena">
-          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:-67.3%"><img src="img/mock/mariam-pc.jpg" alt="" loading="lazy" width="1100" height="2100"></div></div><div class="mk-base" aria-hidden="true"></div></div>
-          <div class="mk-cel"><div class="mk-vista" style="--mover:-61.0%"><img src="img/mock/mariam-cel.jpg" alt="" loading="lazy" width="450" height="2500"></div></div>
+          <div class="mk-laptop"><div class="mk-pantalla"><div class="mk-vista" style="--mover:-67.3%"><img src="img/mock/mariam-pc.webp" alt="" loading="lazy" width="1100" height="2100"></div></div><div class="mk-base" aria-hidden="true"></div></div>
+          <div class="mk-cel"><div class="mk-vista" style="--mover:-61.0%"><img src="img/mock/mariam-cel.webp" alt="" loading="lazy" width="450" height="2500"></div></div>
         </div>
       </div></div>
       <div class="texto">
@@ -179,9 +189,9 @@
       </div>
     </article>
 
-    <article class="proyecto inv" id="marca">
+    <article class="proyecto inv" id="marca" data-cat="marca video">
       <div class="video revela">
-        <video controls preload="none" playsinline poster="img/poster-logo.jpg" width="1280" height="720" aria-label="Animación del logo de +creativos">
+        <video controls preload="none" playsinline poster="img/poster-logo.webp" width="1280" height="720" aria-label="Animación del logo de +creativos">
           <source src="video/logo-lanzamiento.mp4" type="video/mp4">
         </video>
       </div>
@@ -242,6 +252,6 @@
 <a class="wa" href="https://wa.me/50687638970?text=Hola%2C%20%2Bcreativos.%20Quiero%20contarles%20un%20proyecto." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.6 3.8c-.5.4-1.4.1-1.4-.6V5.5Z" fill="#B8E02A"/><path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="#0A1A3F" stroke-width="1.8" stroke-linecap="round"/></svg><span>Escríbanos</span></a>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="js/sitio.js?v=8461c34c" defer></script>
+<script src="js/sitio.js?v=82d533da" defer></script>
 </body>
 </html>
