@@ -74,6 +74,11 @@
   const form = document.querySelector("#form-contacto");
   if (form) {
     const err = form.querySelector(".error");
+    // contacto.html?tema=software marca de una vez «Aplicación o sistema»
+    if (new URLSearchParams(location.search).get("tema") === "software") {
+      const c = form.querySelector('input[name="tema"][value="aplicación o sistema"]');
+      if (c) c.checked = true;
+    }
     const marcarCampo = (el, mal) => el.setAttribute("aria-invalid", mal ? "true" : "false");
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -91,6 +96,9 @@
       err.textContent = "";
       let t = `Hola, +creativos. Soy ${nombre}${empresa ? `, de ${empresa}` : ""}.\n`;
       if (temas) t += `Me interesa: ${temas}.\n`;
+      const presupuesto = String(d.get("presupuesto") || ""), plazo = String(d.get("plazo") || "");
+      if (presupuesto) t += `Presupuesto aproximado: ${presupuesto}.\n`;
+      if (plazo) t += `Para cuándo: ${plazo.toLowerCase()}.\n`;
       t += `\n${mensaje}`;
       if (e.submitter && e.submitter.value === "correo") {
         location.href = `mailto:${CORREO}?subject=${encodeURIComponent("Proyecto: " + nombre)}&body=${encodeURIComponent(t)}`;

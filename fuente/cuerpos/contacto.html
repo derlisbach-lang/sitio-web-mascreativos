@@ -27,10 +27,31 @@
           <label><input type="checkbox" name="tema" value="automatización o IA"><span>Automatización o IA</span></label>
         </div>
       </fieldset>
+      <div class="campo-par">
+        <div class="campo">
+          <label for="presupuesto">Presupuesto aproximado</label>
+          <select id="presupuesto" name="presupuesto">
+            <option value="">Todavía no sé</option>
+            <option>Menos de ₡500 mil</option>
+            <option>₡500 mil a ₡1,5 millones</option>
+            <option>₡1,5 a ₡4 millones</option>
+            <option>Más de ₡4 millones</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="plazo">¿Para cuándo lo necesita?</label>
+          <select id="plazo" name="plazo">
+            <option value="">Sin fecha fija</option>
+            <option>Lo antes posible</option>
+            <option>En 1 a 2 meses</option>
+            <option>En 3 meses o más</option>
+          </select>
+        </div>
+      </div>
       <div class="campo">
         <label for="mensaje">Cuéntenos el proyecto</label>
         <textarea id="mensaje" name="mensaje" required aria-describedby="ayuda-mensaje error-form"></textarea>
-        <small id="ayuda-mensaje" style="color:var(--muted);font-size:15px">Qué quiere lograr, para cuándo y cualquier dato que nos ayude.</small>
+        <small id="ayuda-mensaje" style="color:var(--muted);font-size:15px">Qué quiere lograr, qué hace hoy a mano y cualquier dato que nos ayude.</small>
       </div>
       <p class="error" id="error-form" role="alert"></p>
       <div class="botones">

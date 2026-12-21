@@ -19,6 +19,7 @@ const extraInicio = {
 const paginas = [
   { arch: "index.html", id: "inicio", titulo: "+creativos · Publicidad + software, en paralelo", desc: "Agencia de publicidad y desarrollo de software en Costa Rica. Diseñamos la idea y programamos el resto: campañas, contenido, video, sitios, automatizaciones, agentes y aplicaciones." },
   { arch: "servicios.html", id: "servicios", titulo: "Servicios · +creativos", desc: "Publicidad (estrategia, campañas, contenido, video, identidad) y software (sitios, aplicaciones, automatizaciones y agentes con IA), en un mismo equipo." },
+  { arch: "software.html", id: "software", titulo: "Desarrollo de software a la medida en Costa Rica · +creativos", desc: "Sitios, aplicaciones web, automatizaciones y asistentes con IA para empresas de Costa Rica. Proceso claro, plazos de 2 a 10 semanas, un mes de ajustes sin costo y el código a su nombre." },
   { arch: "portafolio.html", id: "portafolio", titulo: "Portafolio · +creativos", desc: "Proyectos de +creativos: sistemas a la medida con su campaña en video, e identidad de marca con logo animado." },
   { arch: "nosotros.html", id: "nosotros", titulo: "Nosotros · +creativos", desc: "+creativos une la publicidad que conecta con las personas y el software que hace que las ideas funcionen. Hecho en Costa Rica." },
   { arch: "contacto.html", id: "contacto", titulo: "Contacto · +creativos", desc: "Cuéntenos su proyecto por WhatsApp o correo. +creativos, Costa Rica." },
@@ -27,6 +28,7 @@ const paginas = [
 const nav = [
   ["index.html", "inicio", "Inicio"],
   ["servicios.html", "servicios", "Servicios"],
+  ["software.html", "software", "Software"],
   ["portafolio.html", "portafolio", "Portafolio"],
   ["nosotros.html", "nosotros", "Nosotros"],
 ];
@@ -138,13 +140,13 @@ ${c.ficha.map(([k, v, url]) => `      <div><dt>${esc(k)}</dt><dd>${url ? `<a cla
 <div class="franja">
   <section class="carriles" aria-label="El caso">
     <div class="carril pub">
-      <p class="ojo">el punto de partida</p>
+      <p class="ojo">el problema</p>
       <p class="caso-texto">${esc(c.reto)}</p>
 ${c.pub ? `      <p class="ojo caso-ojo2">lo que se dijo</p>
       <p class="caso-texto">${esc(c.pub)}</p>` : ""}
     </div>
     <div class="carril sw">
-      <p class="ojo">lo que se programó</p>
+      <p class="ojo">lo que construimos</p>
       <p class="caso-texto">${esc(c.sw)}</p>
 ${c.sw2 ? `      <p class="caso-texto">${esc(c.sw2)}</p>` : ""}
     </div>
@@ -154,7 +156,8 @@ ${c.sw2 ? `      <p class="caso-texto">${esc(c.sw2)}</p>` : ""}
 
 <section class="seccion caso-hoy">
   <div class="contenedor">
-    <h2 class="titulo-sec">Cómo funciona hoy.</h2>
+    <p class="ojo">el resultado</p>
+    <h2 class="titulo-sec">Cómo funciona hoy.</h2>${c.resultado ? `\n    <p class="resultado">${esc(c.resultado)}</p>` : ""}
     <ul class="filas">
 ${c.hoy.map((h) => `      <li><p>${esc(h)}</p></li>`).join("\n")}
     </ul>
@@ -171,7 +174,7 @@ ${c.galeria.map((g) => `    <figure class="revela${g.ancho / g.alto > 2 ? " anch
   <div class="contenedor llamado">
     <div>
       <a class="siguiente" href="caso-${sig.slug}.html"><span class="ojo">siguiente caso</span><span class="sig-nombre">${esc(sig.nombre)} <span class="flecha" aria-hidden="true">&gt;</span></span></a>
-      <div class="botones"><a class="btn btn-lima" href="contacto.html">Cuéntenos su proyecto <span class="flecha">&gt;</span></a><a class="btn btn-linea" href="portafolio.html">Todos los trabajos</a></div>
+      <div class="botones"><a class="btn btn-lima" href="contacto.html${c.indice.startsWith("software") ? "?tema=software" : ""}">${c.indice.startsWith("software") ? "Cotizar un sistema así" : "Cuéntenos su proyecto"} <span class="flecha">&gt;</span></a><a class="btn btn-linea" href="portafolio.html">Todos los trabajos</a></div>
     </div>
     <div class="patron" aria-hidden="true"></div>
   </div>
