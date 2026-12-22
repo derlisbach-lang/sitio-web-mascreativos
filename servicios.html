@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=c83f0ba5">
+<link rel="stylesheet" href="css/estilos.css?v=a529ac33">
 <script>try{var t=localStorage.getItem("tema");if(t==="claro"||t==="oscuro")document.documentElement.dataset.tema=t}catch(e){}</script>
 <script>try{if(!sessionStorage.getItem("splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("con-splash");sessionStorage.setItem("splash","1")}}catch(e){}</script>
 </head>
@@ -50,36 +50,17 @@
   </div>
 </section>
 
-<div class="franja">
-  <section class="carriles" aria-label="Servicios por carril">
-    <div class="carril pub" id="publicidad">
-      <p class="ojo">carril publicidad</p>
-      <h2>Publicidad</h2>
-      <p>Lo que conecta con las personas: qué se dice, cómo se ve y dónde se publica.</p>
-      <ul class="filas">
-        <li><h3>Estrategia y campañas</h3><p>A quién le hablamos, con qué mensaje y en qué canales. Un plan con metas que se pueden medir.</p></li>
-        <li><h3>Contenido para redes</h3><p>Publicaciones, reels y estados de WhatsApp con la misma línea gráfica.</p></li>
-        <li><h3>Video y motion graphics</h3><p>Videos explicativos animados, con personaje, voz y subtítulos, en horizontal y vertical.</p></li>
-        <li><h3>Identidad de marca</h3><p>Logo, paleta, tipografía, tono de voz y libro de marca. También el logo animado.</p></li>
-        <li><h3>Papelería y firma de correo</h3><p>Todo lo que su empresa envía, con la misma cara.</p></li>
-      </ul>
-    </div>
-    <div class="carril sw" id="software">
-      <p class="ojo">carril software</p>
-      <h2>Software</h2>
-      <p>Lo que hace que la idea funcione todos los días, sin que usted tenga que estar encima.</p>
-      <ul class="filas">
-        <li><h3>Sitios y tiendas en línea</h3><p>Rápidos, en su dominio, fáciles de actualizar y listos para el celular.</p></li>
-        <li><h3>Aplicaciones web</h3><p>Sistemas a la medida para su negocio, con usuarios, permisos y su propia marca.</p></li>
-        <li><h3>Automatizaciones</h3><p>Correos, avisos, reportes y tareas repetitivas que se hacen solas.</p></li>
-        <li><h3>Agentes con IA</h3><p>Asistentes que leen documentos, responden en chat o WhatsApp y le preparan el trabajo.</p></li>
-        <li><h3>Integraciones</h3><p>Conectamos su sitio, su WhatsApp y sus sistemas para que se pasen los datos solos.</p></li>
-      </ul>
-      <p class="ver-sw"><a class="btn btn-lima" href="software.html">Software a la medida: proceso, plazos y soporte <span class="flecha">&gt;</span></a></p>
-    </div>
-    <div class="costura" aria-hidden="true"><span>+</span></div>
-  </section>
-</div>
+<section class="pares" aria-labelledby="t-pares">
+  <h2 class="pares-tit" id="t-pares"><span>Publicidad: qué se dice y cómo se ve.</span> <span>Software: lo que lo hace funcionar.</span></h2>
+  <ul>
+    <li><div class="l"><h3>Identidad de marca</h3><p>Logo, paleta, tipografía, tono de voz y libro de marca. También el logo animado.</p></div><i aria-hidden="true">+</i><div class="r"><h3>Sitios y tiendas en línea</h3><p>Rápidos, en su dominio, fáciles de actualizar y listos para el celular.</p></div></li>
+    <li><div class="l"><h3>Estrategia y campañas</h3><p>A quién le hablamos, con qué mensaje y en qué canales. Un plan con metas que se pueden medir.</p></div><i aria-hidden="true">+</i><div class="r"><h3>Aplicaciones web</h3><p>Sistemas a la medida para su negocio, con usuarios, permisos y su propia marca.</p></div></li>
+    <li><div class="l"><h3>Contenido para redes</h3><p>Publicaciones, reels y estados de WhatsApp con la misma línea gráfica.</p></div><i aria-hidden="true">+</i><div class="r"><h3>Automatizaciones</h3><p>Correos, avisos, reportes y tareas repetitivas que se hacen solas.</p></div></li>
+    <li><div class="l"><h3>Video y motion graphics</h3><p>Videos explicativos animados, con personaje, voz y subtítulos, en horizontal y vertical.</p></div><i aria-hidden="true">+</i><div class="r"><h3>Agentes con IA</h3><p>Asistentes que leen documentos, responden en chat o WhatsApp y le preparan el trabajo.</p></div></li>
+    <li><div class="l"><h3>Papelería y firma de correo</h3><p>Todo lo que su empresa envía, con la misma cara.</p></div><i aria-hidden="true">+</i><div class="r"><h3>Integraciones</h3><p>Conectamos su sitio, su WhatsApp y sus sistemas para que se pasen los datos solos.</p></div></li>
+  </ul>
+  <div class="pares-pie"><a class="enlace" href="portafolio.html">Ver proyectos con las dos mitades <span class="flecha" aria-hidden="true">&gt;</span></a><a class="enlace" href="software.html">Proceso, plazos y soporte <span class="flecha" aria-hidden="true">&gt;</span></a></div>
+</section>
 
 <section class="seccion">
   <div class="contenedor">
@@ -98,8 +79,15 @@
         <div><h3>Ordenar la casa</h3><p>Una imagen coherente en todo lo que envía, y los procesos repetitivos funcionando solos.</p></div>
       </li>
     </ul>
-    <p style="margin-top:var(--e-7)"><a class="btn btn-lima" href="contacto.html">Cotizar un proyecto <span class="flecha">&gt;</span></a></p>
   </div>
+</section>
+
+<section class="cierre">
+  <div class="cierre-txt">
+    <h2>¿Le armamos la combinación?</h2>
+    <div class="botones"><a class="btn btn-lima" href="contacto.html">Cotizar un proyecto <span class="flecha">&gt;</span></a><a class="btn btn-linea" href="https://wa.me/50687638970" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+  </div>
+  <img class="cierre-simbolo" src="img/creativos-simbolo-color.svg" alt="" width="360" height="360" loading="lazy">
 </section>
 </main>
 <footer class="pie">
@@ -139,6 +127,6 @@
 <a class="wa" href="https://wa.me/50687638970?text=Hola%2C%20%2Bcreativos.%20Quiero%20contarles%20un%20proyecto." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.6 3.8c-.5.4-1.4.1-1.4-.6V5.5Z" fill="#B8E02A"/><path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="#0A1A3F" stroke-width="1.8" stroke-linecap="round"/></svg><span>Escríbanos</span></a>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="js/sitio.js?v=2ab986d4" defer></script>
+<script src="js/sitio.js?v=b8290497" defer></script>
 </body>
 </html>

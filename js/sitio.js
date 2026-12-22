@@ -1,4 +1,4 @@
-// +creativos · sitio web: menú, tema claro/oscuro, código que se escribe, formulario y movimiento con GSAP (ver DESIGN.md §6).
+// +creativos · sitio web: menú, tema claro/oscuro, formulario y movimiento con GSAP (ver DESIGN.md §6).
 (function () {
   const WHATSAPP = "50687638970";
   const CORREO = "derlis@mascreativoscom.com";
@@ -45,30 +45,6 @@
   const marcar = () => cab && cab.classList.toggle("con-borde", window.scrollY > 8);
   marcar();
   window.addEventListener("scroll", marcar, { passive: true });
-
-  // ---- Código que se escribe solo (portada)
-  const pre = document.querySelector("[data-escribir]");
-  if (pre && !reducir) {
-    const original = pre.innerHTML;
-    const tmp = document.createElement("div");
-    tmp.innerHTML = original;
-    tmp.querySelector(".cursor")?.remove();
-    // lista de [clase, caracter]
-    const chars = [];
-    tmp.childNodes.forEach((n) => {
-      const cls = n.nodeType === 1 ? n.className : "";
-      for (const ch of n.textContent) chars.push([cls, ch]);
-    });
-    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    const pintar = (k) => chars.slice(0, k).map(([c, ch]) => (c && ch !== "\n" ? `<span class="${c}">${esc(ch)}</span>` : esc(ch))).join("") + '<span class="cursor" aria-hidden="true"></span>';
-    let i = 0;
-    pre.innerHTML = pintar(0);
-    const paso = () => {
-      pre.innerHTML = pintar(i);
-      if (i++ < chars.length) setTimeout(paso, chars[i - 1]?.[1] === "\n" ? 180 : 22 + Math.random() * 34);
-    };
-    setTimeout(paso, 700 + espera);
-  }
 
   // ---- Formulario de contacto: arma el mensaje y lo abre en WhatsApp o en el correo.
   const form = document.querySelector("#form-contacto");
@@ -182,18 +158,6 @@
     const salida = "expo.out";
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // 1. El titular entra desde su carril; el + se asienta sobre la costura.
-      const tit = document.querySelector(".titular");
-      if (tit) {
-        const ancho = window.matchMedia("(min-width: 821px)").matches;
-        gsap.timeline({ delay: espera / 1000, defaults: { duration: 0.7, ease: salida } })
-          .from(".titular .t-pub", { xPercent: ancho ? -8 : 0, y: ancho ? 0 : 16, opacity: 0 })
-          .from(".titular .t-sw", { xPercent: ancho ? 8 : 0, y: ancho ? 0 : 16, opacity: 0 }, "<0.06")
-          .from(".titular .t-mas", { scale: 0.9, rotate: -90, opacity: 0, duration: 0.5 }, "<0.15")
-          .from(".titular .t-par", { y: 24, opacity: 0 }, "<0.1")
-          .from(".portada-cols > *", { y: 16, opacity: 0, duration: 0.5, stagger: 0.08 }, "<0.15");
-      }
-
       // 2. El + de la costura gira mientras se recorren los carriles.
       document.querySelectorAll(".carriles").forEach((sec) => {
         const mas = sec.querySelector(".costura span");
@@ -211,6 +175,9 @@
         });
       });
 
+      // 2b. El + de cada par gira 90° al llegar.
+      gsap.utils.toArray(".pares li i").forEach((i) => gsap.from(i, { rotate: -90, scale: 0.6, duration: 0.6, ease: "back.out(1.6)", scrollTrigger: { trigger: i, start: "top 85%", once: true } }));
+
       // 3. Imágenes y videos de trabajos: se descubren de abajo hacia arriba.
       gsap.utils.toArray(".revela").forEach((el) => {
         gsap.fromTo(el, { clipPath: "inset(18% 0% 0% 0% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 0.9, ease: salida, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
@@ -222,12 +189,6 @@
         gsap.fromTo(mk, { "--giro": `${-12 * s}deg` }, { "--giro": `${8 * s}deg`, ease: "none", scrollTrigger: { trigger: mk, start: "top bottom", end: "bottom top", scrub: 0.6 } });
       });
 
-      // 4. Los chevrones del proceso se encienden en orden: avance.
-      const proceso = document.querySelector(".proceso");
-      if (proceso) {
-        // entrada corta: los cuatro pasos quedan completos en menos de un segundo
-        gsap.from(proceso.querySelectorAll(":scope > li"), { opacity: 0, y: 10, duration: 0.35, stagger: 0.07, ease: salida, scrollTrigger: { trigger: proceso, start: "top 90%", once: true } });
-      }
     });
   })();
 })();

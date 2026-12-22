@@ -20,18 +20,21 @@ Candidatos considerados: (a) editorial claro con tarjetas, el diseño anterior (
 
 ### Firma (signature move)
 
-**La costura +.** En la portada, el titular cruza la costura: «Publicidad» en el carril claro, «software,» en el oscuro y «en paralelo.» montado encima, mitad tinta y mitad hueso. El «+» lima vive sobre la costura y la acompaña (pegado, `sticky`) mientras se recorren los carriles; gira con el desplazamiento.
+**La costura se mueve (v4.0).** La portada son dos capas completas, clara (publicidad) y oscura (software), recortadas por la misma línea. El + lima es el tirador: al arrastrarlo (mouse, dedo o flechas del teclado) se ve el mismo proyecto real por sus dos lados. En las demás páginas la costura une **pares**: cada servicio de publicidad con uno de software, y cada problema con su solución.
+
+**Cada cliente, con su propio color.** Placas del inicio y de Software, proyectos del Portafolio y cabeceras de caso usan el color del cliente (clases `.c-…` en `estilos.css`). Un proyecto nuevo necesita su clase y su entrada en `COLOR` (`fuente/armar.mjs`).
 
 ## 3. Tipografía
 
 - **Space Grotesk** (títulos y texto) y **JetBrains Mono** (etiquetas, datos, código). Son las letras **obligatorias del libro de marca**. La pauta anti-IA desaconseja Space Grotesk «por reflejo»; aquí no es reflejo, es la marca, y el carácter lo dan el contraste con la mono, la escala y la composición.
 - Escala modular **1,333 (cuarta justa)**, base 18 px: 18 · 24 · 32 · 42 · 57 · 76; portada hasta 128 px con `clamp()`.
-- Interletrado de titulares −0,02 a −0,03 em (no más).
+- Titulares grandes (v4.0): hasta 136 px, interletrado −0,04 a −0,05 em e interlineado 0,92 a 0,98. Títulos pequeños, −0,02 em.
+- JetBrains Mono queda para el +, el > y datos sueltos. **Sin rótulos «> texto»** encima de los títulos.
 - Texto corrido: 18 px, interlineado 1,6, medida máxima 62 ch.
 
 ## 4. Color (OKLCH)
 
-Paleta oficial convertida a OKLCH. 60-30-10: hueso/tinta como dominantes (los dos carriles), azul código como acento de interacción, **lima solo como chispa** (el +, botón principal, cursor).
+Paleta oficial convertida a OKLCH. 60-30-10: hueso/tinta como dominantes (los dos carriles), azul código como acento de interacción, **lima como chispa** (el +, botón principal); como superficie, solo en la placa del Vigilante, la de LicitaMás y el último paso del proceso.
 
 | Rol | Claro | Oscuro |
 |---|---|---|
@@ -59,9 +62,9 @@ Paleta oficial convertida a OKLCH. 60-30-10: hueso/tinta como dominantes (los do
 
 ## 6. Capa de oficio
 
-- **Maquetación:** carriles 50/50 a sangre en portada y servicios; casos asimétricos (7/5 columnas, el segundo desplazado hacia abajo); listas editoriales con regla en vez de rejillas de tarjetas; pasos del proceso en una banda con chevrones `>>>>` del libro de marca.
+- **Maquetación:** carriles 50/50 a sangre en portada y servicios; placas de proyectos en 7/5 y 5/7; listas editoriales con regla en vez de rejillas de tarjetas; pasos del proceso como cuatro chevrones grandes que encajan.
 - **Componentes:** botón principal lima (uno por vista), secundario con borde, terciario como enlace. Estados: hover, active (escala .97), focus visible (anillo azul de 3 px), deshabilitado. Formulario con etiquetas visibles y error en línea que conserva lo escrito.
-- **Movimiento (GSAP + ScrollTrigger):** solo donde comunica algo: (1) el titular entra desde su carril; (2) el + gira sobre la costura al recorrer los carriles; (3) los videos del portafolio se descubren con una máscara de abajo hacia arriba; (4) los chevrones del proceso se encienden en orden. Solo `transform`, `opacity` y `clip-path`. Con `prefers-reduced-motion: reduce` no hay movimiento. Si GSAP no carga, todo se ve igual, sin animar (el contenido nunca queda oculto).
+- **Movimiento (GSAP + ScrollTrigger):** solo donde comunica algo: (1) la costura de la portada se mueve una vez al cargar, para mostrar que se arrastra; (2) el + gira sobre la costura al recorrer los carriles; (3) los videos del portafolio se descubren con una máscara de abajo hacia arriba; (4) el + de cada par gira 90° al llegar. Solo `transform`, `opacity` y `clip-path`. Con `prefers-reduced-motion: reduce` no hay movimiento. Si GSAP no carga, todo se ve igual, sin animar (el contenido nunca queda oculto).
 - **Íconos:** pocos y propios (chat, teléfono, correo) en una rejilla de 24 px, rellenos, con las esquinas de la marca. El + y el > hacen de viñetas.
 - **Imágenes:** solo material real de la agencia: fotogramas y videos de sus trabajos y la animación del logo. Sin fotos de stock.
 - **Modo oscuro:** diseñado, no invertido. Fondo casi negro con tinte tinta, elevación por claridad, acentos aclarados y menos saturados. Sigue al sistema y tiene un botón «tema» (auto → claro → oscuro) que se recuerda.
@@ -87,3 +90,4 @@ Ver el final del archivo («Registro»).
   - Puntaje: 9/10.
   - Pendiente consciente: Space Grotesk como única letra de texto (lo manda la marca).
 - **v1 · 9 dic 2026:** primera versión.
+- **v4.0 (22 dic 2026).** Estilo «la costura viva» en todo el sitio. Portada nueva (`fuente/portada.mjs`, `js/portada.js`) con Más que Pollo, LicitaMás y SEBANA; pares en Servicios y Software (en el celular cada problema queda junto a su solución); Nosotros con 50 + 50; Contacto partido por la costura; Portafolio y casos con el color de cada cliente. Se retiraron el bloque de código que se escribe solo, los rótulos «> …» y el patrón de +. Captura nueva de Mariam Enfermera (la anterior mostraba la pantalla de carga).

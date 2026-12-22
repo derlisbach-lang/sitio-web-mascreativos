@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=c83f0ba5">
+<link rel="stylesheet" href="css/estilos.css?v=a529ac33">
 <script>try{var t=localStorage.getItem("tema");if(t==="claro"||t==="oscuro")document.documentElement.dataset.tema=t}catch(e){}</script>
 <script>try{if(!sessionStorage.getItem("splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("con-splash");sessionStorage.setItem("splash","1")}}catch(e){}</script>
 </head>
@@ -50,27 +50,24 @@
   </div>
 </section>
 
-<section style="padding-bottom:var(--sec)">
-  <div class="contenedor">
-    <p class="declaracion">Unimos dos mundos que casi siempre trabajan por separado: la <strong class="pub-t">publicidad</strong> que conecta con las personas y el <strong>software</strong> que hace que las ideas funcionen.</p>
-    <div class="medidor">
-      <div class="barra" role="img" aria-label="El trabajo se reparte mitad publicidad y mitad software"><span>publicidad 50</span><span>50 software</span></div>
-      <small>Hoy el trabajo es 50/50, y las dos áreas crecen juntas.</small>
-    </div>
-  </div>
+<section class="pares mitad" aria-labelledby="t-mitad">
+  <h2 class="pares-tit" id="t-mitad"><span>La publicidad que conecta con las personas</span> <span>y el software que hace que las ideas funcionen.</span></h2>
+  <div class="cincuenta" role="img" aria-label="El trabajo se reparte mitad publicidad y mitad software"><b>50</b><i>+</i><b>50</b></div>
+  <div class="pares-pie"><p>Casi siempre trabajan por separado. Aquí las hace el mismo equipo.</p><p>Hoy el trabajo es mitad y mitad, y las dos áreas crecen juntas.</p></div>
 </section>
 
-<section class="seccion osc">
+<section class="seccion">
   <div class="contenedor">
+    <h2 class="titulo-sec">Lo que nos mueve.</h2>
     <dl class="definiciones">
-      <dt>propósito</dt><dd>Que cada idea creativa tenga la tecnología para llegar más lejos.</dd>
-      <dt>promesa</dt><dd>Más ideas, mejor hechas: creatividad que se puede medir, automatizar y escalar.</dd>
-      <dt>personalidad</dt><dd>Cercana · ingeniosa · confiable · técnica sin ser fría.</dd>
+      <dt>Propósito</dt><dd>Que cada idea creativa tenga la tecnología para llegar más lejos.</dd>
+      <dt>Promesa</dt><dd>Más ideas, mejor hechas: creatividad que se puede medir, automatizar y escalar.</dd>
+      <dt>Personalidad</dt><dd>Cercana · ingeniosa · confiable · técnica sin ser fría.</dd>
     </dl>
   </div>
 </section>
 
-<section class="seccion">
+<section class="seccion sigue">
   <div class="contenedor">
     <h2 class="titulo-sec">Sin jerga para impresionar.</h2>
     <div class="voces">
@@ -91,8 +88,15 @@
         <p>Lleva cada proyecto de punta a punta: desde la idea y el guion hasta el código que la pone a funcionar.</p>
       </div>
     </div>
-    <p style="margin-top:var(--e-7)"><a class="btn btn-lima" href="contacto.html">Hablemos <span class="flecha">&gt;</span></a></p>
   </div>
+</section>
+
+<section class="cierre">
+  <div class="cierre-txt">
+    <h2>Hablemos de su idea.</h2>
+    <div class="botones"><a class="btn btn-lima" href="contacto.html">Cuéntenos su proyecto <span class="flecha">&gt;</span></a><a class="btn btn-linea" href="https://wa.me/50687638970" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+  </div>
+  <img class="cierre-simbolo" src="img/creativos-simbolo-color.svg" alt="" width="360" height="360" loading="lazy">
 </section>
 </main>
 <footer class="pie">
@@ -132,6 +136,6 @@
 <a class="wa" href="https://wa.me/50687638970?text=Hola%2C%20%2Bcreativos.%20Quiero%20contarles%20un%20proyecto." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.6 3.8c-.5.4-1.4.1-1.4-.6V5.5Z" fill="#B8E02A"/><path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="#0A1A3F" stroke-width="1.8" stroke-linecap="round"/></svg><span>Escríbanos</span></a>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="js/sitio.js?v=2ab986d4" defer></script>
+<script src="js/sitio.js?v=b8290497" defer></script>
 </body>
 </html>

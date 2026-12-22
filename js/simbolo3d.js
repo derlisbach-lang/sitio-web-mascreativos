@@ -120,7 +120,7 @@ function iniciar() {
   if (!reducir && matchMedia("(hover: hover)").matches) {
     addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
   }
-  const portada = document.querySelector(".portada");
+  const portada = null; // el símbolo vive en el cierre: ya no se separa al bajar
   const avance = () => { if (!portada) return 0; const r = portada.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height * 0.8))); };
 
   const suave = (t) => t * t * (3 - 2 * t);
