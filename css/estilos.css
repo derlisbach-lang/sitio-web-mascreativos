@@ -794,8 +794,32 @@ fieldset.campo { border: 0; margin: 0 0 var(--e-5); padding: 0; }
 .reel-btn:is(:active, :focus-visible) { background: oklch(19.3% .062 265 / .88); border-color: oklch(100% 0 0 / .6); }
 @media (hover: hover) { .reel-btn:hover { background: oklch(19.3% .062 265 / .88); border-color: oklch(100% 0 0 / .6); } }
 
+/* «Escríbanos» flotante: late cuatro veces con un aro lima y el ícono se mueve, y después queda quieto.
+   Al pasar el mouse, tocar o enfocar: relleno lima desde el cursor y el ícono saluda. */
+.wa { overflow: hidden; isolation: isolate; transition: color var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out); animation: wa-aro 7s var(--ease-out) 3s 4; }
+.wa::before { content: ""; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%); width: 220%; aspect-ratio: 1; border-radius: 50%; background: var(--lima); translate: -50% -50%; scale: 0; transition: scale var(--dur-boton) var(--ease-out); }
+.wa svg { transform-origin: 30% 90%; animation: wa-icono 7s ease-in-out 3s 4; }
+.wa path { transition: fill var(--dur-2) var(--ease-out), stroke var(--dur-2) var(--ease-out); }
+.wa:is(:focus-visible, .es-encima) { color: var(--tinta); animation: none; }
+.wa:is(:focus-visible, .es-encima)::before { scale: 1; }
+.wa:is(:focus-visible, .es-encima) svg { animation: wa-saludo .6s ease-in-out; }
+.wa:is(:focus-visible, .es-encima) path:first-child { fill: var(--tinta); }
+.wa:is(:focus-visible, .es-encima) path:last-child { stroke: var(--lima); }
+@media (hover: hover) {
+  .wa:hover { color: var(--tinta); animation: none; }
+  .wa:hover::before { scale: 1; }
+  .wa:hover svg { animation: wa-saludo .6s ease-in-out; }
+  .wa:hover path:first-child { fill: var(--tinta); }
+  .wa:hover path:last-child { stroke: var(--lima); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .wa:hover:not(:active) { transform: translateY(-4px); } }
+@keyframes wa-aro { 0% { box-shadow: var(--sombra), 0 0 0 0 oklch(84.8% .196 122 / .9); } 11% { box-shadow: var(--sombra), 0 0 0 16px oklch(84.8% .196 122 / 0); } 11.1% { box-shadow: var(--sombra), 0 0 0 0 oklch(84.8% .196 122 / .9); } 23%, 100% { box-shadow: var(--sombra), 0 0 0 16px oklch(84.8% .196 122 / 0); } }
+@keyframes wa-icono { 0%, 16%, 100% { rotate: 0deg; } 3%, 9% { rotate: -14deg; } 6%, 12% { rotate: 12deg; } }
+@keyframes wa-saludo { 0%, 100% { rotate: 0deg; scale: 1; } 20%, 60% { rotate: -16deg; scale: 1.18; } 40%, 80% { rotate: 14deg; scale: 1.18; } }
+
 /* sin movimiento: los estados cambian de una vez y nada se desplaza */
 @media (prefers-reduced-motion: reduce) {
-  .btn, .btn .flecha, .btn-linea::before, .menu a, .pie ul a, .volver, .canal b, .canal .flecha, .enlace, .reel-btn { transition: none !important; }
+  .btn, .btn .flecha, .btn-linea::before, .menu a, .pie ul a, .volver, .canal b, .canal .flecha, .enlace, .reel-btn, .wa, .wa::before, .wa path { transition: none !important; }
+  .wa, .wa svg { animation: none !important; }
   .btn-lima, .menu .menu-cta a { translate: none; } .btn .flecha.flecha, .canal .flecha.flecha { transform: none !important; } .btn:active, .btn.es-pulsado, .reel-btn:active { transform: none; }
 }

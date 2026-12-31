@@ -152,8 +152,8 @@
   const ambos = (b) => { const g = oscuros[claros.indexOf(b)]; return g ? [b, g] : [b]; };
   const poner = (b, k, v) => ambos(b).forEach((x) => x.style.setProperty(k, v));
   const copiar = (b, clase, si) => { const g = ambos(b)[1]; if (g) g.classList.toggle(clase, si); };
-  document.querySelectorAll(".btn, .menu-cta a").forEach((b) => {
-    const linea = b.classList.contains("btn-linea");
+  document.querySelectorAll(".btn, .menu-cta a, .wa").forEach((b) => {
+    const linea = b.matches(".btn-linea, .wa"); // los que se rellenan desde el cursor
     const origen = (e) => {
       const r = b.getBoundingClientRect();
       const pct = (v) => `${(Math.max(0, Math.min(1, v)) * 100).toFixed(1)}%`;
