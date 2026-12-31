@@ -145,6 +145,45 @@
     botones.forEach((b) => b.addEventListener("click", () => aplicar(b.dataset.filtro)));
   }
 
+  // ---- Botones (v4.1). La portada tiene dos capas iguales y la oscura no recibe el mouse:
+  // lo que pasa en un botón de la capa clara se copia en su gemelo de la capa oscura.
+  const claros = [...document.querySelectorAll(".pt-cla .btn")], oscuros = [...document.querySelectorAll(".pt-osc .btn")];
+  const conMouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const ambos = (b) => { const g = oscuros[claros.indexOf(b)]; return g ? [b, g] : [b]; };
+  const poner = (b, k, v) => ambos(b).forEach((x) => x.style.setProperty(k, v));
+  const copiar = (b, clase, si) => { const g = ambos(b)[1]; if (g) g.classList.toggle(clase, si); };
+  document.querySelectorAll(".btn, .menu-cta a").forEach((b) => {
+    const linea = b.classList.contains("btn-linea");
+    const origen = (e) => {
+      const r = b.getBoundingClientRect();
+      const pct = (v) => `${(Math.max(0, Math.min(1, v)) * 100).toFixed(1)}%`;
+      poner(b, "--x", pct((e.clientX - r.left) / r.width));
+      poner(b, "--y", pct((e.clientY - r.top) / r.height));
+    };
+    b.addEventListener("pointerenter", (e) => { if (linea) origen(e); if (e.pointerType === "mouse") copiar(b, "es-encima", true); });
+    // al tocar: la clase va también en el botón, porque no todos los celulares activan :active enseguida
+    let suelta;
+    const tocar = (si) => ambos(b).forEach((x) => { x.classList.toggle("es-encima", si); x.classList.toggle("es-pulsado", si); });
+    b.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") return copiar(b, "es-pulsado", true); clearTimeout(suelta); if (linea) origen(e); tocar(true); });
+    ["pointerup", "pointercancel"].forEach((n) => b.addEventListener(n, (e) => { if (e.pointerType === "mouse") return copiar(b, "es-pulsado", false); suelta = setTimeout(tocar, 280, false); }));
+    b.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      if (linea) origen(e); // el relleno se recoge hacia donde sale el cursor
+      copiar(b, "es-encima", false); copiar(b, "es-pulsado", false);
+      if (!linea) { poner(b, "--mx", "0px"); poner(b, "--my", "0px"); }
+    });
+    b.addEventListener("focus", () => { if (!b.matches(":focus-visible")) return; if (linea && !b.matches(":hover")) { poner(b, "--x", "50%"); poner(b, "--y", "50%"); } copiar(b, "es-foco", true); });
+    b.addEventListener("blur", () => copiar(b, "es-foco", false));
+    // magnético: solo el principal, solo con mouse y como máximo 6 px
+    if (!linea && !reducir) b.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || !conMouse.matches) return;
+      const r = b.getBoundingClientRect(), t = getComputedStyle(b).translate.split(" ").map(parseFloat);
+      const dx = e.clientX - (r.left + r.width / 2 - (t[0] || 0)), dy = e.clientY - (r.top + r.height / 2 - (t[1] || 0));
+      const tope = (v) => Math.max(-6, Math.min(6, v)).toFixed(1) + "px";
+      poner(b, "--mx", tope(dx * 0.09)); poner(b, "--my", tope(dy * 0.2));
+    });
+  });
+
   const anio = document.querySelector("[data-anio]");
   if (anio) anio.textContent = new Date().getFullYear();
 
