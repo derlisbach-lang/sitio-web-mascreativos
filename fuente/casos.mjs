@@ -101,7 +101,7 @@ export const casos = [
     indice: "software · frontend + backend",
     desc: "Caso: Más que Pollo. El sitio de pedidos por sucursal y el panel administrativo con ventas, cajas, inventario y cierres diarios.",
     entrada: "El sitio de pedidos por sucursal y el panel administrativo del negocio, sobre la identidad que también hicimos para la marca.",
-    ficha: [["Cliente", "Más que Pollo"], ["Qué hicimos", "Identidad, sitio de pedidos y panel"], ["Alcance", "Frontend + backend"], ["Sitio", "masquepollo.figma.site", "https://masquepollo.figma.site"]],
+    ficha: [["Cliente", "Más que Pollo"], ["Qué hicimos", "Identidad, sitio de pedidos y panel"], ["Alcance", "Frontend + backend"], ["Sitio", "www.masquepollocr.com", "https://www.masquepollocr.com"]],
     medio: { img: "img/caso-mqp-pedidos.jpg", ancho: 1600, alto: 1200, alt: "Sitio de pedidos de Más que Pollo en la sucursal Astúa Pirie: promoción destacada y favoritos con precio y botón para agregar" },
     reto: "Un negocio de comidas con más de una sucursal, cada una con su menú y sus precios, necesitaba recibir pedidos en línea y llevar en un solo lugar las ventas, las cajas y el inventario.",
     pub: "La identidad de la marca, que se usa en todo el sitio de pedidos.",
